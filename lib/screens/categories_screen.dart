@@ -5,6 +5,7 @@ import '../services/meal_api_service.dart';
 import '../widgets/category_card.dart';
 import '../widgets/random_recipe_button.dart';
 import '../widgets/search_field.dart';
+import 'favorites_screen.dart';
 import 'meals_screen.dart';
 
 class CategoriesScreen extends StatefulWidget {
@@ -30,7 +31,21 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Категории'),
-        actions: const [RandomRecipeButton()],
+        actions: [
+          IconButton(
+            tooltip: 'Омилени рецепти',
+            icon: const Icon(Icons.favorite),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const FavoritesScreen(),
+                ),
+              );
+            },
+          ),
+          const RandomRecipeButton(),
+        ],
       ),
       body: Column(
         children: [

@@ -2,10 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/meal.dart';
 import '../services/meal_api_service.dart';
-import '../widgets/meal_card.dart';
+import '../widgets/meal_grid.dart';
 import '../widgets/random_recipe_button.dart';
 import '../widgets/search_field.dart';
-import 'recipe_screen.dart';
 
 class MealsScreen extends StatefulWidget {
   final String category;
@@ -63,26 +62,7 @@ class _MealsScreenState extends State<MealsScreen> {
                   return const Center(child: Text('Нема пронајдени јадења'));
                 }
 
-                return GridView.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                  ),
-                  itemCount: list.length,
-                  itemBuilder: (context, index) {
-                    final meal = list[index];
-                    return MealCard(
-                      meal: meal,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => RecipeScreen(mealId: meal.id),
-                          ),
-                        );
-                      },
-                    );
-                  },
-                );
+                return MealGrid(meals: list);
               },
             ),
           ),
